@@ -1,26 +1,264 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --wine-black: #1a0614;
+  --wine-surface: #280820;
+  --berry: #4a0d3a;
+  --raspberry: #b0206f;
+  --rose: #e0457b;
+  --hot-pink: #ff5fa2;
+  --blush-start: #ffe6ef;
+  --blush-end: #ffc9dd;
+  --rose-gold: #e8b4a0;
+  --champagne: #f2ce8e;
+  --text-light: #fff5f9;
+  --text-light-muted: rgba(255, 245, 249, 0.78);
+  --text-dark: #1a0614;
+  --text-dark-muted: rgba(26, 6, 20, 0.78);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-wine-black: var(--wine-black);
+  --color-wine-surface: var(--wine-surface);
+  --color-berry: var(--berry);
+  --color-raspberry: var(--raspberry);
+  --color-rose: var(--rose);
+  --color-hot-pink: var(--hot-pink);
+  --color-blush-start: var(--blush-start);
+  --color-blush-end: var(--blush-end);
+  --color-rose-gold: var(--rose-gold);
+  --color-champagne: var(--champagne);
+  --color-light-text: var(--text-light);
+  --font-serif: var(--font-cormorant), Georgia, serif;
+  --font-sans: var(--font-manrope), system-ui, -apple-system, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  background-color: var(--wine-black);
+  color: var(--text-light);
+  scroll-behavior: auto;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--wine-black);
+  color: var(--text-light);
+  font-family: var(--font-manrope), system-ui, -apple-system, sans-serif;
+  overflow-x: clip;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: rgba(255, 95, 162, 0.35);
+  color: var(--text-light);
+}
+
+/* Subtle fine film grain overlay */
+.film-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 180px 180px;
+}
+
+/* Primary raspberry -> rose -> hot-pink gradient */
+.bg-pink-primary {
+  background-image: linear-gradient(
+    135deg,
+    var(--raspberry) 0%,
+    var(--rose) 50%,
+    var(--hot-pink) 100%
+  );
+}
+
+/* Blush light section gradient */
+.bg-blush-gradient {
+  background: linear-gradient(
+    145deg,
+    var(--blush-start) 0%,
+    var(--blush-end) 100%
+  );
+}
+
+/* Glassmorphism card with rose-gold gradient border & pink hover glow */
+.glass-card {
+  background: linear-gradient(
+    145deg,
+    rgba(74, 13, 58, 0.52) 0%,
+    rgba(26, 6, 20, 0.86) 100%
+  );
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(232, 180, 160, 0.28);
+  box-shadow:
+    0 22px 60px -20px rgba(0, 0, 0, 0.7),
+    inset 0 1px 0 0 rgba(255, 245, 249, 0.08);
+  transition: border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+.glass-card:hover {
+  border-color: rgba(255, 95, 162, 0.5);
+  box-shadow:
+    0 24px 64px -18px rgba(176, 32, 111, 0.38),
+    inset 0 1px 0 0 rgba(255, 245, 249, 0.14);
+}
+
+/* Subtle animated rose-gold to hot-pink gradient shimmer on key words */
+@keyframes shimmer-shift {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.text-shimmer {
+  background: linear-gradient(
+    110deg,
+    var(--rose-gold) 0%,
+    var(--champagne) 28%,
+    var(--hot-pink) 58%,
+    var(--rose-gold) 100%
+  );
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer-shift 7s ease-in-out infinite;
+}
+
+/* Rose-gold outline numerals */
+.outline-rose-gold {
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(232, 180, 160, 0.65);
+}
+
+/* Pink iridescent hairline divider */
+.pink-divider {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(232, 180, 160, 0.55) 20%,
+    rgba(255, 95, 162, 0.75) 50%,
+    rgba(176, 32, 111, 0.65) 80%,
+    transparent 100%
+  );
+}
+
+/* Underline sweep micro-interaction */
+.link-sweep {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.link-sweep::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -3px;
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    var(--rose-gold),
+    var(--hot-pink),
+    var(--raspberry)
+  );
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.link-sweep:hover::after,
+.link-sweep:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+/* Drifting ambient orbs & pulsing portrait halo */
+@keyframes orb-drift-slow {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(28px, -22px, 0) scale(1.06);
+  }
+}
+
+@keyframes orb-drift-reverse {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-26px, 24px, 0) scale(0.95);
+  }
+}
+
+@keyframes halo-pulse {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(0.98);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.05);
+  }
+}
+
+.animate-orb-slow {
+  animation: orb-drift-slow 18s ease-in-out infinite;
+}
+
+.animate-orb-reverse {
+  animation: orb-drift-reverse 22s ease-in-out infinite;
+}
+
+.animate-halo-pulse {
+  animation: halo-pulse 5.5s ease-in-out infinite;
+}
+
+/* Marquee animation */
+@keyframes marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 38s linear infinite;
+}
+
+.marquee-wrap:hover .animate-marquee {
+  animation-play-state: paused;
+}
+
+/* Focus visibility for AA accessibility */
+:focus-visible {
+  outline: 2px solid var(--hot-pink);
+  outline-offset: 3px;
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .animate-orb-slow,
+  .animate-orb-reverse,
+  .animate-halo-pulse,
+  .animate-marquee,
+  .text-shimmer {
+    animation: none !important;
+  }
+
+  .link-sweep::after {
+    transition: none;
+  }
 }
